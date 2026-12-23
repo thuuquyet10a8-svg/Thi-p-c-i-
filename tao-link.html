@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tạo Link Thiệp Mời - Hữu Quyết &amp; Thúy Hiền</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#FAF7F2',
+            cream: '#F3ECE1',
+            primary: '#7A2E3A',
+            primaryDark: '#5D202A',
+            gold: '#C5A47E',
+            goldLight: '#E8D5BD',
+            charcoal: '#2C2420',
+            muted: '#6E6259'
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            script: ['"Dancing Script"', 'cursive'],
+            sans: ['"Be Vietnam Pro"', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #EFEAE1;
+      color: #2C2420;
+      font-family: 'Be Vietnam Pro', sans-serif;
+    }
+    .custom-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+    .custom-scroll::-webkit-scrollbar-track { background: #F3ECE1; border-radius: 999px; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: #C5A47E; border-radius: 999px; }
+  </style>
+</head>
+<body class="min-h-screen py-6 px-3 sm:px-5 antialiased selection:bg-primary/20 selection:text-primary">
+
+  <!-- Toast thông báo -->
+  <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none transition-all duration-300 bg-charcoal text-ivory text-xs sm:text-sm px-5 py-3 rounded-full shadow-xl flex items-center gap-2 max-w-[92vw] opacity-0 -translate-y-2">
+    <span id="toast-icon">✨</span>
+    <span id="toast-msg" class="truncate"></span>
+  </div>
+
+  <div class="max-w-3xl mx-auto space-y-5">
+
+    <!-- HEADER -->
+    <header class="bg-ivory rounded-3xl p-6 sm:p-8 shadow-md border border-gold/45 text-center relative overflow-hidden">
+      <div class="absolute inset-3 border border-gold/25 rounded-2xl pointer-events-none"></div>
+      <p class="text-[11px] uppercase tracking-[0.32em] text-gold font-semibold mb-1 relative z-10">Công Cụ Tạo Link Mời Cưới</p>
+      <h1 class="font-script text-4xl sm:text-5xl text-primary relative z-10">Hữu Quyết &amp; Thúy Hiền</h1>
+      <p class="font-serif text-base tracking-[0.2em] text-muted mt-1 relative z-10">03 . 01 . 2027</p>
+
+      <!-- Link thiệp gốc -->
+      <div class="mt-5 max-w-xl mx-auto relative z-10">
+        <div class="flex items-center justify-between text-[11px] text-muted mb-1 px-1">
+          <span>Đường link thiệp gốc</span>
+          <button id="toggle-base-edit" type="button" class="text-primary font-semibold hover:underline cursor-pointer">Đổi link</button>
+        </div>
+        <div class="flex items-center gap-2 bg-cream/90 border border-gold/35 rounded-xl px-3 py-2">
+          <input id="base-url-input" type="url" readonly class="w-full bg-transparent text-xs font-mono text-charcoal focus:outline-none truncate" value="https://thuuquyet10a8-svg.github.io/Thi-p-c-i-/" />
+          <a id="open-base-link" href="https://thuuquyet10a8-svg.github.io/Thi-p-c-i-/" target="_blank" rel="noopener noreferrer" class="shrink-0 text-[11px] font-semibold text-primary hover:underline">Mở thiệp ↗</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- CHUYỂN TAB TẠO 1 KHÁCH / TẠO HÀNG LOẠT -->
+    <section class="bg-ivory rounded-3xl p-5 sm:p-6 shadow-md border border-gold/40">
+      <div class="grid grid-cols-2 gap-2 bg-cream p-1.5 rounded-2xl mb-5">
+        <button id="tab-single" type="button" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold bg-primary text-ivory shadow-xs transition cursor-pointer">
+          ✉️ Tạo nhanh 1 khách
+        </button>
+        <button id="tab-batch" type="button" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold text-charcoal hover:text-primary transition cursor-pointer">
+          📋 Dán danh sách nhiều bạn
+        </button>
+      </div>
+
+      <!-- PANEL 1: TẠO NHANH 1 KHÁCH -->
+      <div id="panel-single" class="grid grid-cols-1 md:grid-cols-5 gap-5 items-start">
+        <div class="md:col-span-3 space-y-4">
+          <!-- Chọn lời mời phía trên -->
+          <div>
+            <label class="block text-xs font-semibold text-charcoal mb-1.5">Dòng lời mời phía trên</label>
+            <div class="flex flex-wrap gap-1.5 mb-2">
+              <button type="button" data-label="Trân trọng kính mời" class="label-chip text-xs px-3 py-1.5 rounded-full bg-primary text-ivory border border-primary cursor-pointer transition">Trân trọng kính mời</button>
+              <button type="button" data-label="Thân mời" class="label-chip text-xs px-3 py-1.5 rounded-full bg-cream text-primary border border-gold/40 hover:bg-gold/20 cursor-pointer transition">Thân mời</button>
+              <button type="button" data-label="Kính mời" class="label-chip text-xs px-3 py-1.5 rounded-full bg-cream text-primary border border-gold/40 hover:bg-gold/20 cursor-pointer transition">Kính mời</button>
+            </div>
+            <input id="single-label" type="text" value="Trân trọng kính mời" class="w-full px-3.5 py-2 rounded-xl border border-gold/40 bg-white text-xs sm:text-sm focus:outline-none focus:border-primary" />
+          </div>
+
+          <!-- Chọn danh xưng + Tên khách -->
+          <div>
+            <label for="single-name" class="block text-xs font-semibold text-charcoal mb-1.5">Tên khách mời / Bạn bè</label>
+            <div class="flex flex-wrap gap-1.5 mb-2">
+              <button type="button" data-prefix="Anh " class="prefix-chip text-[11px] px-2.5 py-1 rounded-full bg-cream border border-gold/35 text-primary hover:bg-primary hover:text-ivory transition cursor-pointer">Anh</button>
+              <button type="button" data-prefix="Chị " class="prefix-chip text-[11px] px-2.5 py-1 rounded-full bg-cream border border-gold/35 text-primary hover:bg-primary hover:text-ivory transition cursor-pointer">Chị</button>
+              <button type="button" data-prefix="Bạn " class="prefix-chip text-[11px] px-2.5 py-1 rounded-full bg-cream border border-gold/35 text-primary hover:bg-primary hover:text-ivory transition cursor-pointer">Bạn</button>
+              <button type="button" data-prefix="Em " class="prefix-chip text-[11px] px-2.5 py-1 rounded-full bg-cream border border-gold/35 text-primary hover:bg-primary hover:text-ivory transition cursor-pointer">Em</button>
+              <button type="button" data-prefix="Anh/Chị " class="prefix-chip text-[11px] px-2.5 py-1 rounded-full bg-cream border border-gold/35 text-primary hover:bg-primary hover:text-ivory transition cursor-pointer">Anh/Chị</button>
+              <button type="button" data-prefix="Vợ chồng " class="prefix-chip text-[11px] px-2.5 py-1 rounded-full bg-cream border border-gold/35 text-primary hover:bg-primary hover:text-ivory transition cursor-pointer">Vợ chồng</button>
+              <button type="button" data-prefix="Gia đình " class="prefix-chip text-[11px] px-2.5 py-1 rounded-full bg-cream border border-gold/35 text-primary hover:bg-primary hover:text-ivory transition cursor-pointer">Gia đình</button>
+              <button type="button" data-prefix="Cô " class="prefix-chip text-[11px] px-2.5 py-1 rounded-full bg-cream border border-gold/35 text-primary hover:bg-primary hover:text-ivory transition cursor-pointer">Cô</button>
+              <button type="button" data-prefix="Chú " class="prefix-chip text-[11px] px-2.5 py-1 rounded-full bg-cream border border-gold/35 text-primary hover:bg-primary hover:text-ivory transition cursor-pointer">Chú</button>
+            </div>
+            <div class="relative">
+              <input id="single-name" type="text" placeholder="Nhập tên, VD: Anh Minh Tuấn & Gia đình" class="w-full pl-3.5 pr-9 py-2.5 rounded-xl border border-gold/50 bg-white text-sm font-medium text-charcoal focus:outline-none focus:border-primary shadow-xs" />
+              <button id="clear-single-name" type="button" title="Xóa ô nhập" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-cream text-muted hover:text-primary text-xs cursor-pointer">✕</button>
+            </div>
+            <div class="flex flex-wrap gap-1.5 mt-2">
+              <button type="button" data-suffix=" & Gia đình" class="suffix-chip text-[11px] px-2.5 py-1 rounded-full bg-white border border-gold/40 text-muted hover:border-primary hover:text-primary transition cursor-pointer">+ &amp; Gia đình</button>
+              <button type="button" data-suffix=" & Người thương" class="suffix-chip text-[11px] px-2.5 py-1 rounded-full bg-white border border-gold/40 text-muted hover:border-primary hover:text-primary transition cursor-pointer">+ &amp; Người thương</button>
+              <button type="button" data-suffix=" & Bạn đồng hành" class="suffix-chip text-[11px] px-2.5 py-1 rounded-full bg-white border border-gold/40 text-muted hover:border-primary hover:text-primary transition cursor-pointer">+ &amp; Bạn đồng hành</button>
+            </div>
+          </div>
+
+          <!-- Link kết quả -->
+          <div class="bg-cream/90 rounded-2xl p-3.5 border border-gold/35">
+            <p class="text-[10px] uppercase tracking-wider text-muted font-semibold mb-1">Link thiệp riêng cho khách</p>
+            <p id="single-url-output" class="text-xs font-mono text-primary break-all select-all"></p>
+          </div>
+
+          <!-- Các nút hành động -->
+          <div class="grid grid-cols-2 gap-2">
+            <button id="btn-copy-single-link" type="button" class="py-2.5 px-3 rounded-xl bg-primary text-ivory text-xs sm:text-sm font-semibold hover:bg-primaryDark transition shadow-sm cursor-pointer">
+              📋 Sao chép Link
+            </button>
+            <button id="btn-copy-single-msg" type="button" class="py-2.5 px-3 rounded-xl bg-cream text-primary border border-gold/50 text-xs sm:text-sm font-semibold hover:bg-gold/20 transition cursor-pointer">
+              💬 Copy tin nhắn Zalo
+            </button>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <a id="btn-preview-single" href="#" target="_blank" rel="noopener noreferrer" class="py-2 px-3 rounded-xl bg-white text-charcoal border border-gold/40 text-xs font-medium text-center hover:bg-cream transition">
+              👁️ Mở xem thử thiệp
+            </a>
+            <button id="btn-save-single" type="button" class="py-2 px-3 rounded-xl bg-white text-primary border border-gold/40 text-xs font-semibold hover:bg-cream transition cursor-pointer">
+              ➕ Lưu vào danh sách
+            </button>
+          </div>
+        </div>
+
+        <!-- XEM TRƯỚC PHONG BÌ MINI -->
+        <div class="md:col-span-2 bg-charcoal/90 rounded-3xl p-4 flex items-center justify-center">
+          <div class="w-full bg-ivory rounded-2xl px-5 py-6 text-center shadow-xl border border-gold/50 relative">
+            <div class="absolute inset-2.5 border border-gold/30 rounded-xl pointer-events-none"></div>
+            <p class="text-[9px] uppercase tracking-[0.28em] text-gold font-semibold mb-2">Xem Trước Phong Bì</p>
+            <p class="font-script text-2xl text-primary leading-tight">Hữu Quyết</p>
+            <p class="font-serif italic text-sm text-gold my-0.5">&amp;</p>
+            <p class="font-script text-2xl text-primary leading-tight mb-2">Thúy Hiền</p>
+            <p class="font-serif text-xs tracking-[0.22em] text-muted mb-4">03 . 01 . 2027</p>
+            <div class="bg-cream rounded-xl py-3 px-3 border border-gold/30">
+              <p id="preview-label" class="text-[9px] uppercase tracking-[0.16em] text-muted mb-1">Trân trọng kính mời</p>
+              <p id="preview-name" class="font-serif text-lg font-semibold text-primary break-words leading-snug">Quý Khách &amp; Gia Đình</p>
+            </div>
+            <div class="mt-4 mx-auto w-12 h-12 rounded-full bg-gradient-to-br from-primary to-primaryDark text-ivory border-2 border-gold/65 flex items-center justify-center text-[9px] font-semibold uppercase shadow-md">
+              Mở
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANEL 2: NHẬP HÀNG LOẠT DANH SÁCH BẠN BÈ -->
+      <div id="panel-batch" class="hidden space-y-4">
+        <div class="bg-cream/80 border border-gold/35 rounded-2xl p-3.5 text-xs text-muted leading-relaxed">
+          <strong class="text-primary">Mẹo nhanh:</strong> Nhập hoặc dán danh sách tên bạn bè/khách mời vào ô dưới đây (<strong>mỗi dòng 1 tên</strong>). Bạn có thể copy thẳng một cột tên từ Excel, Zalo hoặc Ghi chú rồi dán vào!
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-charcoal mb-1">Lời mời phía trên</label>
+            <input id="batch-label" type="text" value="Trân trọng kính mời" class="w-full px-3 py-2 rounded-xl border border-gold/40 bg-white text-xs focus:outline-none focus:border-primary" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-charcoal mb-1">Thêm đầu dòng (tùy chọn)</label>
+            <input id="batch-prefix" type="text" placeholder="VD: Bạn  hoặc để trống" class="w-full px-3 py-2 rounded-xl border border-gold/40 bg-white text-xs focus:outline-none focus:border-primary" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-charcoal mb-1">Thêm cuối dòng (tùy chọn)</label>
+            <input id="batch-suffix" type="text" placeholder="VD: & Người thương" class="w-full px-3 py-2 rounded-xl border border-gold/40 bg-white text-xs focus:outline-none focus:border-primary" />
+          </div>
+        </div>
+
+        <div>
+          <label for="batch-textarea" class="block text-xs font-semibold text-charcoal mb-1.5">Danh sách tên khách mời (mỗi dòng 1 người)</label>
+          <textarea id="batch-textarea" rows="6" placeholder="Anh Minh Tuấn & Gia đình&#10;Chị Lan Anh&#10;Bạn Hoàng Nam & Người thương&#10;Em Thảo Vy" class="w-full px-4 py-3 rounded-2xl border border-gold/45 bg-white text-sm text-charcoal focus:outline-none focus:border-primary custom-scroll leading-relaxed"></textarea>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span id="batch-count-hint" class="text-xs text-muted">0 tên trong ô nhập</span>
+          <div class="flex gap-2">
+            <button id="btn-clear-batch" type="button" class="px-4 py-2.5 rounded-xl bg-cream text-muted text-xs font-semibold hover:text-primary transition cursor-pointer">Xóa ô nhập</button>
+            <button id="btn-generate-batch" type="button" class="px-5 py-2.5 rounded-xl bg-primary text-ivory text-xs sm:text-sm font-semibold hover:bg-primaryDark transition shadow-sm cursor-pointer">
+              ✨ Tạo link &amp; Thêm vào danh sách
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MẪU TIN NHẮN ZALO / MESSENGER (CÓ THỂ TÙY CHỈNH) -->
+    <section class="bg-ivory rounded-3xl p-5 shadow-md border border-gold/40">
+      <details class="group">
+        <summary class="flex items-center justify-between cursor-pointer list-none">
+          <div>
+            <h2 class="font-serif text-xl text-primary font-semibold">💬 Mẫu tin nhắn mời Zalo / Messenger</h2>
+            <p class="text-[11px] text-muted">Bấm vào để xem hoặc sửa câu chữ mẫu tin nhắn khi bấm "Copy tin nhắn Zalo"</p>
+          </div>
+          <span class="w-8 h-8 rounded-full bg-cream text-primary flex items-center justify-center text-xs group-open:rotate-180 transition">▼</span>
+        </summary>
+        <div class="mt-4 pt-4 border-t border-gold/25 space-y-3">
+          <p class="text-[11px] text-muted">Dùng <code class="bg-cream px-1.5 py-0.5 rounded text-primary font-semibold">{ten}</code> để tự chèn tên khách và <code class="bg-cream px-1.5 py-0.5 rounded text-primary font-semibold">{link}</code> để tự chèn đường link riêng.</p>
+          <textarea id="msg-template" rows="4" class="w-full px-3.5 py-2.5 rounded-2xl border border-gold/45 bg-white text-xs sm:text-sm text-charcoal focus:outline-none focus:border-primary leading-relaxed"></textarea>
+          <div class="flex justify-end gap-2">
+            <button id="btn-reset-template" type="button" class="px-3.5 py-1.5 rounded-xl bg-cream text-muted text-xs font-medium hover:text-primary cursor-pointer">Khôi phục mặc định</button>
+            <button id="btn-save-template" type="button" class="px-4 py-1.5 rounded-xl bg-primary text-ivory text-xs font-semibold hover:bg-primaryDark cursor-pointer">Lưu mẫu tin nhắn</button>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- DANH SÁCH KHÁCH MỜI ĐÃ TẠO & THEO DÕI GỬI -->
+    <section class="bg-ivory rounded-3xl p-5 sm:p-6 shadow-md border border-gold/40">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <div>
+          <h2 class="font-serif text-2xl text-primary font-semibold">Danh Sách Khách Mời</h2>
+          <p class="text-xs text-muted mt-0.5">
+            Tổng: <strong id="stat-total" class="text-charcoal">0</strong> •
+            Đã gửi: <strong id="stat-sent" class="text-emerald-700">0</strong> •
+            Chưa gửi: <strong id="stat-pending" class="text-primary">0</strong>
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-1.5">
+          <button id="btn-copy-all" type="button" class="px-3 py-1.5 rounded-xl bg-cream border border-gold/40 text-primary text-xs font-semibold hover:bg-gold/20 transition cursor-pointer">📋 Copy tất cả</button>
+          <button id="btn-export-csv" type="button" class="px-3 py-1.5 rounded-xl bg-cream border border-gold/40 text-primary text-xs font-semibold hover:bg-gold/20 transition cursor-pointer">📥 Xuất Excel (CSV)</button>
+          <button id="btn-clear-all" type="button" class="px-3 py-1.5 rounded-xl bg-white border border-red-200 text-red-600 text-xs font-medium hover:bg-red-50 transition cursor-pointer">🗑️ Xóa hết</button>
+        </div>
+      </div>
+
+      <!-- Tìm kiếm & Lọc -->
+      <div class="flex flex-col sm:flex-row gap-2 mb-4">
+        <input id="search-guest" type="text" placeholder="🔍 Tìm tên khách mời..." class="flex-1 px-3.5 py-2 rounded-xl border border-gold/40 bg-white text-xs sm:text-sm focus:outline-none focus:border-primary" />
+        <div class="flex bg-cream p-1 rounded-xl shrink-0">
+          <button type="button" data-filter="all" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-primary text-ivory cursor-pointer">Tất cả</button>
+          <button type="button" data-filter="pending" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-muted cursor-pointer">Chưa gửi</button>
+          <button type="button" data-filter="sent" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-muted cursor-pointer">Đã gửi</button>
+        </div>
+      </div>
+
+      <!-- Danh sách hiển thị -->
+      <div id="guest-list-container" class="space-y-2.5 max-h-[520px] overflow-y-auto custom-scroll pr-1">
+        <!-- Render bằng JS -->
+      </div>
+    </section>
+
+    <footer class="text-center text-[11px] text-muted pb-4">
+      Dữ liệu danh sách khách mời được tự động lưu trên trình duyệt của bạn.
+    </footer>
+  </div>
+
+  <script>
+    const DEFAULT_BASE_URL = "https://thuuquyet10a8-svg.github.io/Thi-p-c-i-/";
+    const DEFAULT_TEMPLATE = `Trân trọng kính mời {ten} dành chút thời gian quý báu đến chung vui trong ngày trọng đại của Hữu Quyết & Thúy Hiền vào Chủ nhật, ngày 03/01/2027.\n\nSự hiện diện của {ten} là niềm vinh hạnh lớn của gia đình chúng tôi. Mời xem thiệp chi tiết tại đây ạ:\n{link}`;
+
+    const KEYS = {
+      GUESTS: "hq_th_wedding_guests_v1",
+      TEMPLATE: "hq_th_wedding_msg_template_v1",
+      BASE_URL: "hq_th_wedding_base_url_v1"
+    };
+
+    let guests = loadGuests();
+    let currentFilter = "all";
+    let toastTimer = null;
+
+    // Tự nhận diện URL gốc nếu đang chạy trên GitHub Pages / Web hosting
+    function detectDefaultBaseUrl() {
+      try {
+        const saved = localStorage.getItem(KEYS.BASE_URL);
+        if (saved && saved.startsWith("http")) return saved;
+        if (window.location.protocol === "http:" || window.location.protocol === "https:") {
+          const pathDir = window.location.pathname.replace(/[^/]*$/, "");
+          return `${window.location.origin}${pathDir}`;
+        }
+      } catch (e) {}
+      return DEFAULT_BASE_URL;
+    }
+
+    function loadGuests() {
+      try {
+        const raw = localStorage.getItem(KEYS.GUESTS);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return [];
+    }
+
+    function saveGuests() {
+      try {
+        localStorage.setItem(KEYS.GUESTS, JSON.stringify(guests));
+      } catch (e) {}
+    }
+
+    function loadTemplate() {
+      try {
+        return localStorage.getItem(KEYS.TEMPLATE) || DEFAULT_TEMPLATE;
+      } catch (e) {
+        return DEFAULT_TEMPLATE;
+      }
+    }
+
+    function showToast(msg, icon = "✨") {
+      const el = document.getElementById("toast");
+      document.getElementById("toast-icon").textContent = icon;
+      document.getElementById("toast-msg").textContent = msg;
+      el.classList.remove("opacity-0", "-translate-y-2");
+      el.classList.add("opacity-100", "translate-y-0");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.add("opacity-0", "-translate-y-2");
+        el.classList.remove("opacity-100", "translate-y-0");
+      }, 2600);
+    }
+
+    function copyText(text, successMsg = "Đã sao chép!") {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(successMsg, "📋")).catch(() => fallbackCopy(text, successMsg));
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast(successMsg, "📋");
+      } catch (err) {
+        showToast("Trình duyệt không hỗ trợ tự copy, vui lòng chọn tay.", "⚠️");
+      }
+      document.body.removeChild(ta);
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, (m) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    function getBaseUrl() {
+      const val = document.getElementById("base-url-input").value.trim();
+      return val || DEFAULT_BASE_URL;
+    }
+
+    function buildLink(name, label = "Trân trọng kính mời") {
+      try {
+        const url = new URL(getBaseUrl());
+        const cleanName = (name || "").trim();
+        const cleanLabel = (label || "").trim();
+        if (cleanName) url.searchParams.set("name", cleanName);
+        if (cleanLabel && cleanLabel !== "Trân trọng kính mời") {
+          url.searchParams.set("label", cleanLabel);
+        }
+        return url.toString();
+      } catch (e) {
+        const encoded = encodeURIComponent((name || "").trim());
+        return encoded ? `${DEFAULT_BASE_URL}?name=${encoded}` : DEFAULT_BASE_URL;
+      }
+    }
+
+    function buildMessage(name, label) {
+      const tpl = document.getElementById("msg-template").value || DEFAULT_TEMPLATE;
+      const guestName = (name || "").trim() || "Bạn";
+      const link = buildLink(guestName, label);
+      return tpl.replace(/\{ten\}/g, guestName).replace(/\{link\}/g, link);
+    }
+
+    /* ==================== SINGLE MODE ==================== */
+    function updateSinglePreview() {
+      const nameInput = document.getElementById("single-name");
+      const labelInput = document.getElementById("single-label");
+      const name = nameInput.value.trim();
+      const label = labelInput.value.trim() || "Trân trọng kính mời";
+      const link = buildLink(name, label);
+
+      document.getElementById("preview-name").textContent = name || "Quý Khách & Gia Đình";
+      document.getElementById("preview-label").textContent = label;
+      document.getElementById("single-url-output").textContent = link;
+      document.getElementById("btn-preview-single").href = link;
+
+      const clearBtn = document.getElementById("clear-single-name");
+      clearBtn.classList.toggle("hidden", !nameInput.value);
+    }
+
+    function addGuestItem(name, label = "Trân trọng kính mời", sent = false) {
+      const cleanName = name.trim();
+      if (!cleanName) return false;
+      const exists = guests.find((g) => g.name.toLowerCase() === cleanName.toLowerCase());
+      if (exists) {
+        exists.label = label.trim() || "Trân trọng kính mời";
+        if (sent) exists.sent = true;
+        saveGuests();
+        renderGuestList();
+        return "updated";
+      }
+      guests.unshift({
+        id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+        name: cleanName,
+        label: label.trim() || "Trân trọng kính mời",
+        sent: Boolean(sent),
+        createdAt: new Date().toLocaleDateString("vi-VN")
+      });
+      saveGuests();
+      renderGuestList();
+      return "added";
+    }
+
+    /* ==================== GUEST LIST RENDER ==================== */
+    function renderGuestList() {
+      const container = document.getElementById("guest-list-container");
+      const query = document.getElementById("search-guest").value.trim().toLowerCase();
+
+      const total = guests.length;
+      const sentCount = guests.filter((g) => g.sent).length;
+      document.getElementById("stat-total").textContent = total;
+      document.getElementById("stat-sent").textContent = sentCount;
+      document.getElementById("stat-pending").textContent = total - sentCount;
+
+      const filtered = guests.filter((g) => {
+        if (currentFilter === "sent" && !g.sent) return false;
+        if (currentFilter === "pending" && g.sent) return false;
+        if (query && !g.name.toLowerCase().includes(query)) return false;
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-10 px-4 bg-cream/55 rounded-2xl border border-dashed border-gold/45">
+            <p class="text-sm font-medium text-charcoal mb-1">${total === 0 ? "Chưa có khách mời nào trong danh sách" : "Không tìm thấy khách mời phù hợp"}</p>
+            <p class="text-xs text-muted">${total === 0 ? "Hãy nhập tên ở trên và bấm \"Lưu vào danh sách\" hoặc dùng tab \"Dán danh sách nhiều bạn\"." : "Thử xóa từ khóa tìm kiếm hoặc đổi bộ lọc."}</p>
+          </div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map((g) => {
+        const link = buildLink(g.name, g.label);
+        const sentBadge = g.sent
+          ? `<span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-semibold">✓ Đã gửi</span>`
+          : `<span class="text-[10px] px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 font-medium">Chưa gửi</span>`;
+
+        return `
+          <div class="bg-white rounded-2xl p-3.5 border ${g.sent ? "border-emerald-200 bg-emerald-50/30" : "border-gold/30"} shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition">
+            <div class="flex items-start gap-3 min-w-0">
+              <input type="checkbox" ${g.sent ? "checked" : ""} onchange="toggleSent('${g.id}')" title="Đánh dấu đã gửi" class="mt-1 w-4 h-4 accent-[#7A2E3A] cursor-pointer shrink-0" />
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="font-semibold text-sm text-charcoal ${g.sent ? "line-through opacity-70" : ""}">${escapeHtml(g.name)}</span>
+                  ${sentBadge}
+                </div>
+                ${g.label && g.label !== "Trân trọng kính mời" ? `<p class="text-[10px] text-gold font-medium">${escapeHtml(g.label)}</p>` : ""}
+                <p class="text-[11px] font-mono text-muted truncate max-w-[260px] sm:max-w-[320px] mt-0.5">${escapeHtml(link)}</p>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5 shrink-0 pl-7 sm:pl-0">
+              <button type="button" onclick="copyGuestLink('${g.id}')" class="px-2.5 py-1.5 rounded-xl bg-primary text-ivory text-[11px] font-semibold hover:bg-primaryDark transition cursor-pointer">📋 Link</button>
+              <button type="button" onclick="copyGuestMsg('${g.id}')" class="px-2.5 py-1.5 rounded-xl bg-cream text-primary border border-gold/45 text-[11px] font-semibold hover:bg-gold/20 transition cursor-pointer">💬 Zalo</button>
+              <a href="${escapeHtml(link)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-xl bg-white text-charcoal border border-gold/35 text-[11px] hover:bg-cream transition">👁️ Xem</a>
+              <button type="button" onclick="editGuest('${g.id}')" title="Sửa tên" class="w-7 h-7 rounded-xl bg-white border border-gold/35 text-muted hover:text-primary text-xs cursor-pointer">✏️</button>
+              <button type="button" onclick="deleteGuest('${g.id}')" title="Xóa" class="w-7 h-7 rounded-xl bg-white border border-red-200 text-red-500 hover:bg-red-50 text-xs cursor-pointer">✕</button>
+            </div>
+          </div>`;
+      }).join("");
+    }
+
+    function toggleSent(id) {
+      const g = guests.find((x) => x.id === id);
+      if (!g) return;
+      g.sent = !g.sent;
+      saveGuests();
+      renderGuestList();
+    }
+
+    function copyGuestLink(id) {
+      const g = guests.find((x) => x.id === id);
+      if (!g) return;
+      copyText(buildLink(g.name, g.label), `Đã copy link cho ${g.name}!`);
+      g.sent = true;
+      saveGuests();
+      renderGuestList();
+    }
+
+    function copyGuestMsg(id) {
+      const g = guests.find((x) => x.id === id);
+      if (!g) return;
+      copyText(buildMessage(g.name, g.label), `Đã copy tin nhắn mời ${g.name}!`);
+      g.sent = true;
+      saveGuests();
+      renderGuestList();
+    }
+
+    function editGuest(id) {
+      const g = guests.find((x) => x.id === id);
+      if (!g) return;
+      const newName = prompt("Sửa tên khách mời:", g.name);
+      if (newName === null) return;
+      const clean = newName.trim();
+      if (!clean) return;
+      g.name = clean;
+      saveGuests();
+      renderGuestList();
+      showToast("Đã cập nhật tên khách mời!", "✏️");
+    }
+
+    function deleteGuest(id) {
+      guests = guests.filter((x) => x.id !== id);
+      saveGuests();
+      renderGuestList();
+      showToast("Đã xóa khỏi danh sách", "🗑️");
+    }
+
+    /* ==================== INIT EVENTS ==================== */
+    window.addEventListener("DOMContentLoaded", () => {
+      // Base URL
+      const baseInput = document.getElementById("base-url-input");
+      const openBaseLink = document.getElementById("open-base-link");
+      baseInput.value = detectDefaultBaseUrl();
+      openBaseLink.href = baseInput.value;
+
+      document.getElementById("toggle-base-edit").addEventListener("click", (e) => {
+        if (baseInput.hasAttribute("readonly")) {
+          baseInput.removeAttribute("readonly");
+          baseInput.focus();
+          e.target.textContent = "Lưu link";
+        } else {
+          baseInput.setAttribute("readonly", "");
+          const val = baseInput.value.trim() || DEFAULT_BASE_URL;
+          baseInput.value = val;
+          openBaseLink.href = val;
+          try { localStorage.setItem(KEYS.BASE_URL, val); } catch (err) {}
+          e.target.textContent = "Đổi link";
+          updateSinglePreview();
+          renderGuestList();
+          showToast("Đã lưu đường link thiệp gốc!", "✅");
+        }
+      });
+
+      baseInput.addEventListener("input", () => {
+        openBaseLink.href = baseInput.value.trim() || DEFAULT_BASE_URL;
+        updateSinglePreview();
+        renderGuestList();
+      });
+
+      // Tabs
+      const tabSingle = document.getElementById("tab-single");
+      const tabBatch = document.getElementById("tab-batch");
+      const panelSingle = document.getElementById("panel-single");
+      const panelBatch = document.getElementById("panel-batch");
+
+      tabSingle.addEventListener("click", () => {
+        tabSingle.classList.add("bg-primary", "text-ivory", "shadow-xs");
+        tabSingle.classList.remove("text-charcoal");
+        tabBatch.classList.remove("bg-primary", "text-ivory", "shadow-xs");
+        tabBatch.classList.add("text-charcoal");
+        panelSingle.classList.remove("hidden");
+        panelBatch.classList.add("hidden");
+      });
+
+      tabBatch.addEventListener("click", () => {
+        tabBatch.classList.add("bg-primary", "text-ivory", "shadow-xs");
+        tabBatch.classList.remove("text-charcoal");
+        tabSingle.classList.remove("bg-primary", "text-ivory", "shadow-xs");
+        tabSingle.classList.add("text-charcoal");
+        panelBatch.classList.remove("hidden");
+        panelSingle.classList.add("hidden");
+      });
+
+      // Single controls
+      const singleName = document.getElementById("single-name");
+      const singleLabel = document.getElementById("single-label");
+
+      singleName.addEventListener("input", updateSinglePreview);
+      singleLabel.addEventListener("input", updateSinglePreview);
+
+      document.getElementById("clear-single-name").addEventListener("click", () => {
+        singleName.value = "";
+        singleName.focus();
+        updateSinglePreview();
+      });
+
+      document.querySelectorAll(".label-chip").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          singleLabel.value = chip.dataset.label;
+          document.querySelectorAll(".label-chip").forEach((c) => {
+            const active = c === chip;
+            c.classList.toggle("bg-primary", active);
+            c.classList.toggle("text-ivory", active);
+            c.classList.toggle("border-primary", active);
+            c.classList.toggle("bg-cream", !active);
+            c.classList.toggle("text-primary", !active);
+          });
+          updateSinglePreview();
+        });
+      });
+
+      document.querySelectorAll(".prefix-chip").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          const pre = chip.dataset.prefix;
+          const current = singleName.value.trimStart();
+          if (!current.startsWith(pre)) {
+            singleName.value = pre + current;
+          }
+          singleName.focus();
+          updateSinglePreview();
+        });
+      });
+
+      document.querySelectorAll(".suffix-chip").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          const suf = chip.dataset.suffix;
+          const current = singleName.value.trimEnd();
+          if (!current.includes(suf.trim())) {
+            singleName.value = current + suf;
+          }
+          singleName.focus();
+          updateSinglePreview();
+        });
+      });
+
+      document.getElementById("btn-copy-single-link").addEventListener("click", () => {
+        const name = singleName.value.trim();
+        const label = singleLabel.value.trim() || "Trân trọng kính mời";
+        copyText(buildLink(name, label), name ? `Đã copy link cho ${name}!` : "Đã copy link thiệp!");
+        if (name) addGuestItem(name, label, true);
+      });
+
+      document.getElementById("btn-copy-single-msg").addEventListener("click", () => {
+        const name = singleName.value.trim();
+        const label = singleLabel.value.trim() || "Trân trọng kính mời";
+        copyText(buildMessage(name, label), name ? `Đã copy lời mời cho ${name}!` : "Đã copy tin nhắn mời!");
+        if (name) addGuestItem(name, label, true);
+      });
+
+      document.getElementById("btn-save-single").addEventListener("click", () => {
+        const name = singleName.value.trim();
+        const label = singleLabel.value.trim() || "Trân trọng kính mời";
+        if (!name) {
+          showToast("Bạn hãy nhập tên khách mời trước nhé!", "⚠️");
+          singleName.focus();
+          return;
+        }
+        const status = addGuestItem(name, label, false);
+        showToast(status === "added" ? `Đã thêm "${name}" vào danh sách!` : `Đã cập nhật "${name}"!`, "✅");
+        singleName.value = "";
+        updateSinglePreview();
+        singleName.focus();
+      });
+
+      // Batch controls
+      const batchTextarea = document.getElementById("batch-textarea");
+      const batchCountHint = document.getElementById("batch-count-hint");
+
+      function updateBatchCount() {
+        const lines = batchTextarea.value.split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
+        batchCountHint.textContent = `${lines.length} tên trong ô nhập`;
+      }
+      batchTextarea.addEventListener("input", updateBatchCount);
+
+      document.getElementById("btn-clear-batch").addEventListener("click", () => {
+        batchTextarea.value = "";
+        updateBatchCount();
+      });
+
+      document.getElementById("btn-generate-batch").addEventListener("click", () => {
+        const lines = batchTextarea.value.split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
+        if (lines.length === 0) {
+          showToast("Hãy nhập ít nhất 1 tên khách mời!", "⚠️");
+          return;
+        }
+        const label = document.getElementById("batch-label").value.trim() || "Trân trọng kính mời";
+        const pre = document.getElementById("batch-prefix").value;
+        const suf = document.getElementById("batch-suffix").value;
+
+        let added = 0;
+        let updated = 0;
+        // Reverse để giữ đúng thứ tự danh sách người dùng dán khi unshift
+        [...lines].reverse().forEach((raw) => {
+          const fullName = `${pre ? pre.trimEnd() + " " : ""}${raw}${suf ? " " + suf.trimStart() : ""}`.replace(/\s+/g, " ").trim();
+          const res = addGuestItem(fullName, label, false);
+          if (res === "added") added++;
+          else if (res === "updated") updated++;
+        });
+
+        batchTextarea.value = "";
+        updateBatchCount();
+        showToast(`Đã tạo ${added} khách mới${updated ? `, cập nhật ${updated} khách` : ""}!`, "🎉");
+      });
+
+      // Message template
+      const msgTpl = document.getElementById("msg-template");
+      msgTpl.value = loadTemplate();
+      document.getElementById("btn-save-template").addEventListener("click", () => {
+        try { localStorage.setItem(KEYS.TEMPLATE, msgTpl.value); } catch (e) {}
+        showToast("Đã lưu mẫu tin nhắn mời!", "✅");
+      });
+      document.getElementById("btn-reset-template").addEventListener("click", () => {
+        msgTpl.value = DEFAULT_TEMPLATE;
+        try { localStorage.removeItem(KEYS.TEMPLATE); } catch (e) {}
+        showToast("Đã khôi phục mẫu tin nhắn mặc định!", "↩️");
+      });
+
+      // List filter & search
+      document.getElementById("search-guest").addEventListener("input", renderGuestList);
+      document.querySelectorAll(".filter-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          currentFilter = btn.dataset.filter;
+          document.querySelectorAll(".filter-btn").forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle("bg-primary", active);
+            b.classList.toggle("text-ivory", active);
+            b.classList.toggle("text-muted", !active);
+          });
+          renderGuestList();
+        });
+      });
+
+      // Bulk actions
+      document.getElementById("btn-copy-all").addEventListener("click", () => {
+        if (guests.length === 0) {
+          showToast("Danh sách đang trống!", "ℹ️");
+          return;
+        }
+        const text = guests.map((g, idx) => `${idx + 1}. ${g.name}\n${buildLink(g.name, g.label)}`).join("\n\n");
+        copyText(text, `Đã copy toàn bộ ${guests.length} link khách mời!`);
+      });
+
+      document.getElementById("btn-export-csv").addEventListener("click", () => {
+        if (guests.length === 0) {
+          showToast("Danh sách đang trống!", "ℹ️");
+          return;
+        }
+        const rows = [
+          ["STT", "Tên khách mời", "Lời mời", "Trạng thái", "Link thiệp mời"],
+          ...guests.map((g, i) => [
+            i + 1,
+            g.name,
+            g.label || "Trân trọng kính mời",
+            g.sent ? "Đã gửi" : "Chưa gửi",
+            buildLink(g.name, g.label)
+          ])
+        ];
+        const csv = "\uFEFF" + rows.map((r) => r.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(",")).join("\r\n");
+        const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "danh-sach-khach-moi-cuoi.csv";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast("Đã tải file Excel (CSV) danh sách khách!", "📥");
+      });
+
+      document.getElementById("btn-clear-all").addEventListener("click", () => {
+        if (guests.length === 0) return;
+        if (!confirm(`Bạn có chắc muốn xóa toàn bộ ${guests.length} khách mời khỏi danh sách?`)) return;
+        guests = [];
+        saveGuests();
+        renderGuestList();
+        showToast("Đã xóa toàn bộ danh sách!", "🗑️");
+      });
+
+      updateSinglePreview();
+      renderGuestList();
+    });
+  </script>
+</body>
+</html>
